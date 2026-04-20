@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Game - Minesweeper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div>
+          <a class="link" href="/">← 新局</a>
+        </div>
+        <div class="stats">
+          <div class="pill">狀態：<span id="status">loading</span></div>
+          <div class="pill">剩餘旗：<span id="flagsLeft">-</span></div>
+        </div>
+      </header>
+
+      <section class="card">
+        <div id="board" class="board" aria-label="minesweeper board"></div>
+        <pre id="err" class="error" hidden></pre>
+      </section>
+    </main>
+
+    <script>
+      window.__GAME_ID__ = "{{ game_id }}";
+    </script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
+

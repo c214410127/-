@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minesweeper (Flask × C)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>踩地雷（Flask × C）</h1>
+
+      <section class="card">
+        <h2>開新局（固定 9×9）</h2>
+        <div class="row">
+          <label>地雷數</label>
+          <input id="mines" type="number" min="1" max="80" value="{{ default_mines }}" />
+        </div>
+        <div class="row">
+          <button id="startBtn" class="primary">開始</button>
+        </div>
+        <p class="hint">
+          左鍵翻開、右鍵插旗。核心邏輯在 C（malloc/free + pointer + BFS queue）。
+        </p>
+        <pre id="err" class="error" hidden></pre>
+      </section>
+    </main>
+
+    <script>
+      const err = document.getElementById("err");
+      function showError(msg) {
+        err.hidden = false;
+        err.textContent = msg;
+      }
+      document.getElementById("startBtn").addEventListener("click", async () => {
+        err.hidden = true;
+        const mines = Number(document.getElementById("mines").value);
+        const res = await fetch("/api/new", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rows: 9, cols: 9, mines }),
+        });
+        const data = await res.json();
+        if (!res.ok) return showError(data.error || "建立新局失敗");
+        location.href = `/game/${data.game_id}`;
+      });
+    </script>
+  </body>
+</html>
+
